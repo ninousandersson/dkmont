@@ -251,3 +251,220 @@ METALLBAU · WIESBADEN
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
 }
 ```
+
+---
+
+## 8. REWORK — Logo-Integration (verbindlich, ersetzt widersprechende Angaben oben)
+
+> Anlass: Harun hat ein echtes Logo geliefert (Navy-Blau + Gold). Dessen Farbwelt ersetzt den Hitze-Akzent. Diese Sektion ist **verbindlich** und schlägt bei Widerspruch alle Angaben in §1–§7. Klassennamen und Markup-Struktur bleiben weitgehend erhalten — es ist ein **Farb- und Marken-Swap**, kein Redesign. Das Werkstattzeichnungs-Rückgrat (Blueprint-Grid, Corner-Ticks, Maßlinien, Mono-Annotationen, Positionsnummern) bleibt **komplett** bestehen.
+
+### 8.0 Neu-Interpretation des Konzepts (die Metapher wird stärker, nicht schwächer)
+
+Aus **„Die heiße Werkstattzeichnung"** wird **„Die Blaupause mit der Messingnaht"**:
+
+- **Navy = die Blaupause.** Cyanotypie/Blueprint ist historisch tiefblau. Navy ist damit die **Zeichnungs-Ebene** (Plane) und der Marken-Anker (Logo). Das Blueprint-Grid wird jetzt tatsächlich navy-getönt — endlich buchstäblich eine Blaupause, nicht nur eine Metapher. Das ist der Grund, warum Navy hier **nicht** in „Anwaltskanzlei/Premium-Immobilie" abrutscht: Navy ist Substrat einer technischen Zeichnung mit goldenen Annotationen, nicht Corporate-Deko.
+- **Gold = die Naht (Fügung/Aktion/fertig).** Statt orange TIG-Glut jetzt eine **Messing-/Lötnaht (Hartlöten)**: Messinglot fließt goldgelb — eine real existierende, handwerklich saubere Fügefarbe. Die Naht-Metapher (fügt zusammen = Fortschritt/Auswahl/Trenner) **überlebt vollständig**, wechselt nur von Glut-Orange auf Löt-Gold und gehört jetzt zur Logo-Welt, statt mit ihr zu konkurrieren.
+
+Merksatz der Rollenteilung: **Gold handelt, Navy trägt, Cyan fokussiert, Rot warnt.**
+
+### 8.1 Palette-Rework
+
+**A) Gold ersetzt Hitze 1:1 (Primär-Akzent — CTA, selected, Naht, Glow, Akzent-Labels).**
+Gold hat auf dunklem Stahl exzellenten Kontrast → alle bisherigen Hitze-Einsätze werden mechanisch zu Gold. Ableitung aus dem Logo-Gold (#F0A93F…#E8A33D), plus heller/dunkler gestufte Nachbarn für Verlauf und Glut-Kern:
+
+| ALT (Hitze) | ALT Hex | NEU (Gold) | NEU Hex | Rolle |
+|---|---|---|---|---|
+| `--heat-500` | `#FF6A1A` | `--gold-500` | `#E8A33D` | Primär: CTA-Fill-Basis, Naht-Basis, aktive/selected Ränder (Logo-Gold-Kern) |
+| `--heat-400` | `#FF8A3D` | `--gold-400` | `#F0A93F` | Highlight, CTA-Gradient oben, Hover (Logo-Gold hell) |
+| `--heat-300` | `#FFB347` | `--gold-300` | `#F6C06A` | Helles legibles Gold: Eyebrow, Pos-Nummern, Mono-Akzent-Labels, Naht-Rippe hell |
+| `--heat-100` | `#FFE7C4` | `--gold-100` | `#FBE4B0` | Blank-Kern/Specular der frischen Lötnaht, Lichtbogen-Kern |
+| `--heat-glow` | `rgba(255,106,26,.45)` | `--gold-glow` | `rgba(232,163,61,.42)` | Weicher Gold-Schein (box-/drop-shadow) |
+| Seam-Core-Overlay | `rgba(255,231,196,.9)` | — | `rgba(251,228,176,.9)` | oberer Blank-Streifen in `.naht` / `.naht--arc` |
+| Selected-Overlay | `rgba(255,106,26,.06)` | — | `rgba(232,163,61,.08)` | warmer Flächen-Overlay selektierter Kacheln |
+
+*Umsetzungsempfehlung:* Die Property-**Namen** `--heat-*` dürfen zur Risikominimierung bestehen bleiben und einfach auf die neuen Hex-Werte zeigen (dann ändert sich **nur** der `:root`-Block, alle `var(--heat-*)`-Referenzen in CSS/HTML ziehen automatisch nach). Sauberer, aber mit Suchen-&-Ersetzen: `--heat-` → `--gold-` überall. Beide Wege ergeben dasselbe Bild.
+
+**B) Navy = neue Träger-/Plane-Familie (Sekundär, NICHT für Text auf dunklem Stahl).**
+Kontrast-Wahrheit: Navy-700 `#22397B` auf `--stahl-900` `#0F1214` ≈ 1.3:1 → **als Text/Hairline unlesbar**. Regel deshalb hart:
+
+> **Navy-700/900 nur als FLÄCHE/Plane** (mit weißem/goldenem Inhalt darauf). **Navy als Text oder Linie ausschließlich über `--navy-300`** (`#7C93D6`, ≈ 6:1 auf Stahl-900 → ok).
+
+| Token | Hex | Kontrast auf `--stahl-900` | Einsatz |
+|---|---|---|---|
+| `--navy-900` | `#16244F` | Plane (dunkler als Logo-Kern) | **Blaupausen-Plane**: Recruiting-Block (POS.02), optional Footer-Fond. Trägt weißen Text + Gold-CTA. |
+| `--navy-700` | `#22397B` | Plane/Fill | Logo-Navy-Kern (Monogramm-D, „DK", Logo-Unterstrich auf hellem Grund). Flächen-Akzent. |
+| `--navy-500` | `#33509E` | Border auf Navy-Plane | Ränder/Trenner **innerhalb** navy-Flächen, K-Unterschenkel. |
+| `--navy-300` | `#7C93D6` | ~6:1 → Text/Linie OK | Einziges „navy-sichtbares" Token auf Dunkel: navy-getöntes Blueprint-Grid, navy-Mono-Labels, Logo-Unterstrich **auf dunklem Grund** (Ersatz für Navy-700, aus Lesbarkeit). |
+| `--linie-blau` | `rgba(124,147,214,.14)` | Grid | Blueprint-Grid-Töunung (ersetzt `--linie` **nur** im `.blueprint-grid`). Macht die Blaupause buchstäblich blau. |
+
+**C) Stahl-Nachjustierung (subtil Richtung Navy — empfohlen, nicht dramatisch).**
+Die Stahltöne sind bereits blaustichig; ein *Hauch* mehr Navy in den mittleren/oberen Stufen verbindet die neutrale Struktur mit dem Logo, ohne ins Corporate-Blau zu kippen. 900/800/700 (fast schwarz) bleiben unverändert; nur Hairline-/Border-/Text-Stufen minimal wärmer Richtung Navy:
+
+| Token | ALT | NEU (subtil) | Δ |
+|---|---|---|---|
+| `--stahl-600` | `#2C333A` | `#2B3446` | Border/Trenner: Spur mehr Navy |
+| `--stahl-500` | `#3A424B` | `#3A4356` | Hairlines/Corner-Ticks: Spur mehr Navy |
+| `--stahl-400` | `#566069` | `#59616F` | Disabled |
+| `--stahl-300` | `#8A939C` | **unverändert** | Sekundärtext bleibt neutral-legibel (nicht tönen) |
+
+*Wenn Unsicherheit: nur `--stahl-600`/`--stahl-500` nudgen, Rest lassen. Keep it a whisper.*
+
+**D) Signal-Farben — Prüf-Entscheidungen.**
+- **`--error` `#FF352B` bleibt.** Reines Rot, unverändert. Verwechslungsrisiko mit dem Akzent **sinkt sogar**, weil Gold weniger orange ist als die alte Glut.
+- **`--arc` `#4FB0FF` bleibt** (Fokus-Ring). Es kollidiert **nicht** mit Navy: Arc ist ein helles Cyan (~L 70), Navy-300 ein entsättigtes Periwinkle, Navy-700 fast schwarz — und der Fokusring ist zeitlich isoliert (nur bei Tastatur-Fokus, 2px outline mit Offset). Klare Vier-Wege-Trennung bleibt: Gold=Aktion, Navy=Plane, Cyan=Fokus, Rot=Fehler. *(Optionaler Feinschliff: `#5CC5FF`, falls neben `--navy-300` noch mehr Abstand gewünscht — nicht nötig.)*
+
+**Neuer `:root`-Zielzustand (ergänzt/ersetzt den Block in §7 und in `css/style.css`):**
+```css
+:root{
+  /* Stahl (600/500/400 subtil navy-kalibriert) */
+  --stahl-900:#0F1214; --stahl-800:#171B1F; --stahl-700:#1E2429;
+  --stahl-600:#2B3446; --stahl-500:#3A4356; --stahl-400:#59616F; --stahl-300:#8A939C;
+  --papier:#EDF1F4; --papier-dim:#B9C1C9;
+  --linie:rgba(237,241,244,.14); --linie-stark:rgba(237,241,244,.28);
+  --linie-blau:rgba(124,147,214,.14);
+
+  /* Gold — ersetzt Hitze (Primär-Akzent) */
+  --gold-500:#E8A33D; --gold-400:#F0A93F; --gold-300:#F6C06A; --gold-100:#FBE4B0;
+  --gold-glow:rgba(232,163,61,.42);
+  /* Alias-Fallback für minimalen Diff (optional statt Umbenennen aller Referenzen): */
+  --heat-500:var(--gold-500); --heat-400:var(--gold-400);
+  --heat-300:var(--gold-300); --heat-100:var(--gold-100); --heat-glow:var(--gold-glow);
+
+  /* Navy — Plane/Identität (NICHT als Text auf Dunkel außer navy-300) */
+  --navy-900:#16244F; --navy-700:#22397B; --navy-500:#33509E; --navy-300:#7C93D6;
+
+  --error:#FF352B; --error-glow:rgba(255,53,43,.32); --arc:#4FB0FF;
+  --r:3px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+}
+```
+*Neue Gradienten (Löt-Gold-Bead statt Glut):*
+- Naht/Rippen: `repeating-linear-gradient(100deg, var(--gold-500) 0 4px, var(--gold-300) 4px 7px, var(--gold-500) 7px 10px)`
+- Naht-Blank-Kern (oberer Streifen): `linear-gradient(180deg, rgba(251,228,176,.9) 0 3px, transparent 3px)`
+- CTA-Fill: `linear-gradient(180deg, var(--gold-400) 0%, var(--gold-500) 100%)`, Text weiter `--stahl-900` (dunkel auf Gold = hoher Kontrast).
+- Naht-Vertikalverlauf (SVG/Wortmarken-Rest): `linear-gradient(180deg, #FBE4B0 0%, #F0A93F 42%, #E8A33D 100%)`
+
+### 8.2 Naht-Entscheidung (verbindlich)
+
+**Die Naht überlebt — als goldene Löt-/Messingnaht (Hartlöten).** Begründung: Messing-/Silberlot fließt goldgelb; das ist eine echte, handwerklich korrekte Fügefarbe im Metallbau — die Metapher „fügt zusammen" bleibt intakt und ist jetzt **farblich vom Logo abgeleitet**, statt eine zweite konkurrierende Signalfarbe (Orange) einzuführen. Alle drei funktionalen Rollen bleiben unverändert:
+1. Funnel-Fortschritt (erledigt = gold-Rippen, aktiv = Lichtbogen mit `--gold-100`-Kern + Schimmer, kommend = kalte gestrichelte Fuge in `--stahl-500`).
+2. Auswahl-Zustand (4px Gold-Naht linke Kachelkante = Heftlötung).
+3. Sektions-Trenner (kalt gestrichelt = Default; sparsam heiß/gold = Hero→Inhalt und POS.02).
+
+Der Weißglut-Kern wird zum **Blank-/Specular-Streifen** frischen Lots (`--gold-100` `#FBE4B0`) — dieselbe Optik-Logik (heller Kamm oben), nur goldfarben. `.naht--arc`-Animation bleibt (fließendes Lot schimmert ebenso). Keine Klassenumbenennung nötig.
+
+### 8.3 Logo-Integration — SVG-Rekonstruktion (PLATZHALTER für Haruns Originalfile)
+
+> **PLATZHALTER-HINWEIS (verbindlich):** Die folgende SVG ist eine **Rekonstruktion nach Beschreibung**, kein Original. Sie ersetzt die reine Typo-Marke aus §7. Sobald Harun das Original-Logofile (SVG bevorzugt) liefert, wird der Inhalt des `.logo`-Containers 1:1 dagegen getauscht — Container, Größen und Platzierung bleiben. Alle Koordinaten unten sind **Richtwerte**, am Originalfile final zu kalibrieren.
+
+**Marken-Container ersetzt `.marke`.** Neue Klasse `.logo` (Wrapper), Kompakt-Variante `.logo--klein`. Die alte Typo-Wortmarke inkl. `.marke__naht` (Gold-Balken zwischen DK|MONT) entfällt — die **Naht-Identität wandert in das Monogramm** (der goldene K-Diagonalstrich IST jetzt die Naht in der Marke).
+
+**Bausteine (Reihenfolge im Lockup: Monogramm links → Wortmarke rechts → [Footer: Unterstrich + Icon-Zeile darunter]).**
+
+**(a) Monogramm `DK` — SVG, `viewBox="0 0 200 100"` (Cap-Height = 100, geometrische Sans, Stammbreite ≈ 18):**
+Zeichen-Reihenfolge (wichtig, damit der Gold-Strich „durchschneidet"): D → K-Stamm → K-Unterschenkel → **K-Oberschenkel Gold zuletzt** (liegt oben, überlappt D leicht).
+```html
+<svg class="logo__mono" viewBox="0 0 200 100" role="img" aria-label="DK Mont">
+  <!-- D: Navy, gefüllt mit Even-Odd-Counter -->
+  <path fill="var(--navy-700)" fill-rule="evenodd"
+        d="M0,0 H52 C79,0 92,22 92,50 C92,78 79,100 52,100 H0 Z
+           M18,17 H52 C67,17 74,32 74,50 C74,68 67,83 52,83 H18 Z"/>
+  <!-- K-Stamm: Navy -->
+  <path fill="var(--navy-700)" d="M104,0 H122 V100 H104 Z"/>
+  <!-- K-Unterschenkel: Navy (Stamm-Mitte -> unten rechts) -->
+  <line x1="118" y1="50" x2="186" y2="100" stroke="var(--navy-700)" stroke-width="18"/>
+  <!-- K-Oberschenkel: GOLD, durchgehende Diagonale oben-rechts -> Mitte,
+       läuft über den Stamm hinaus leicht auf das D (Überlappung) -->
+  <line x1="196" y1="2" x2="100" y2="55" stroke="var(--gold-500)" stroke-width="18"
+        stroke-linecap="butt"/>
+</svg>
+```
+Wirkung: sattes navy „DK"-Block, ein **goldener Schrägstrich durchschneidet** das Blau — das ist visuell dieselbe Aussage wie die alte Gold-Naht zwischen den Wörtern, jetzt im Zeichen selbst.
+*Auf **hellem** Grund bleibt Navy-700; auf **dunklem Stahl** funktioniert das Navy-D allein zu kontrastarm — dort das Monogramm in einem **navy-getönten Plättchen** (`--stahl-800`-Kachel mit `--navy-500`-Hairline, Radius 3px) setzen ODER das D-Navy auf `--navy-500` anheben, damit die Form ablesbar bleibt. Der Gold-Strich trägt ohnehin den Kontrast.*
+
+**(b) Wortmarke `DK MONT` — geometrische Sans, versal, weite Sperrung:**
+```html
+<span class="logo__wort" aria-hidden="true">
+  <span class="logo__dk">DK</span><span class="logo__mont">MONT</span>
+</span>
+```
+```css
+.logo__wort{ font-family:var(--font-body); font-weight:600; text-transform:uppercase;
+  letter-spacing:.18em; font-size:1.125rem; display:inline-flex; gap:.28em; line-height:1; }
+.logo__dk{ color:var(--navy-300); }   /* Navy-300 statt Navy-700: Lesbarkeit auf Stahl */
+.logo__mont{ color:var(--gold-500); }
+```
+*Hinweis: Logo-Wortmarke ist **geometrische Sans** (NICHT Saira Condensed). Zur Vermeidung eines 4. Fonts wird als Platzhalter `Archivo 600` weit gesperrt genutzt; im Originalfile sind die Buchstaben Outlines. „DK" im Logo ist Navy — auf dunklem Grund als `--navy-300` ausgeben (sonst unlesbar), „MONT" bleibt Gold.*
+
+**(c) Unterstrich + Icon-Zeile (nur wo Platz — Footer):**
+```html
+<span class="logo__underline" aria-hidden="true"></span>
+<span class="logo__icons" aria-hidden="true">
+  <!-- 3 Produkt-Strichsymbole (Überdachung/Pergola, Fenster-/Türelement, Zaun-/Gitterfeld),
+       Hairlines in var(--navy-300)/var(--papier); getrennt durch GOLD-Vertikalbalken -->
+</span>
+```
+```css
+.logo__underline{ display:block; height:1.5px; background:var(--navy-300); margin:.4em 0 .35em; }
+.logo__icons{ display:inline-flex; align-items:center; gap:.6em; }
+.logo__icons .sep{ width:2px; height:1em; background:var(--gold-500); } /* GOLD-Trennbalken */
+.logo__icons svg{ height:1.1em; stroke:var(--navy-300); fill:none; stroke-width:1.5; }
+```
+Die drei Icons = dieselbe Liniensprache wie die Produkt-Platzhalter (§6); **keine Stock-Piktogramme**.
+
+**(d) Platzierungs-Matrix:**
+| Ort | Monogramm | Wortmarke | Unterstrich | Icon-Zeile | Höhe (Richtwert) |
+|---|---|---|---|---|---|
+| **Website-Header** (`index.html`) | ja | ja | nein | **nein** (Header schlank halten) | Monogramm ~26px, Wort ~18px |
+| **Website-Footer** (`index.html`) | ja | ja | ja | **ja** (Platz vorhanden, Marken-Abbinder) | Lockup-Breite ~180px |
+| **Funnel-Header** (`funnel.html`, 56px) | **ja (nur Monogramm)** | nein | nein | nein | Monogramm ~30px |
+
+Der Funnel-Header trägt aus Platzgründen **nur das Monogramm** (kompaktes Zeichen zwischen Zurück-Button und Schritt-Zähler). Das Monogramm allein ist als Marke tragfähig, weil der Gold-Strich das wiedererkennbare Signature-Detail ist.
+
+**Austausch-Anker (sauber gekennzeichnet):** Jeder `.logo`-Container bekommt einen Kommentar `<!-- PLATZHALTER-LOGO — bei Erhalt von Haruns Originalfile Inhalt hier ersetzen; Container/Größe bleiben -->`. Ein späteres `<img class="logo__img" src="logo.svg" alt="DK Mont">` ersetzt die inneren Bausteine ohne Layout-Shift (Container hält Höhe).
+
+### 8.4 Änderungs-Satz — konkrete Stellen im bestehenden Build
+
+**`css/style.css`:**
+1. **`:root` (Z. 7–21):** Block durch Ziel-`:root` aus §8.1 ersetzen (Gold-Tokens + Navy-Familie + `--linie-blau`; Stahl 600/500/400 subtil nachjustiert; `--heat-*` als Alias auf Gold, oder global umbenennen).
+2. **`.naht` (Z. 100–107):** Blank-Kern-rgba `255,231,196` → `251,228,176`; Rippen-`repeating-linear-gradient` nutzt via Token nun Gold automatisch; `box-shadow` via `--heat-glow`/`--gold-glow` automatisch.
+3. **`.naht--arc` (Z. 112–120):** Blank-Kern-rgba `255,231,196,1` → `251,228,176,1`; Rippen/Glow via Token automatisch.
+4. **`.trenner--heiss` (Z. 132–136):** Gold via Token automatisch (keine Hardcodes) — prüfen, dass keine Hex fest steht.
+5. **`.marke` / `.marke__naht` / `.marke--gross` / `.marke--klein` / `.marke__sub` (Z. 138–156):** **entfernen/ersetzen** durch `.logo`-Regeln aus §8.3. Die Gold-Naht in der Wortmarke entfällt (wandert ins Monogramm).
+6. **`.btn--primary` Fill (Z. 209):** `--heat-400 → --heat-500` = jetzt Gold-Verlauf (via Token automatisch). Text bleibt `--stahl-900`.
+7. **`.btn--primary::after` Rippen + Hover-Glow (Z. 214–222):** via Token automatisch Gold.
+8. **`.phone-chip:hover` (Z. 268):** `border-color`/`color` → Gold via Token automatisch.
+9. **`.phone-chip__dot` (Z. 269):** `background`/`box-shadow` → Gold via Token (goldener Puls-Punkt).
+10. **`.hero__eyebrow` (Z. 293):** `color:var(--heat-300)` → Gold-300 (automatisch).
+11. **`.section-head__pos` (Z. 307):** `--heat-300` → Gold-300 (automatisch).
+12. **`.value-hook` linke Border (Z. 454):** `border-left:3px solid var(--heat-500)` → Gold-500 (automatisch).
+13. **`.kachel[aria-pressed/checked]` selected (Z. 500–519):** Border/Glow/Rippen/Tick-Fill → Gold automatisch; **Overlay `rgba(255,106,26,.06)` → `rgba(232,163,61,.08)`** (Z. 502) hart ersetzen; Tick-Häkchen bleibt `--stahl-900` (dunkel auf Gold, Kontrast ok).
+14. **`.kachel__kuerzel` selected (Z. 484–486):** Gold via Token automatisch.
+15. **`.multi-counter` (Z. 526):** `color:var(--heat-300)` → Gold-300 (automatisch).
+16. **`.funnel-progress__label` (Z. 404):** `--heat-300` → Gold-300 (automatisch).
+17. **`.screen__eyebrow` (Z. 448):** `--heat-300` → Gold-300 (automatisch).
+18. **`.field__input:focus-visible` (Z. 547):** Border `--heat-500` → Gold-500 (automatisch); `outline:var(--arc)` bleibt.
+19. **`.field--invalid` (Z. 554):** unverändert (Rot bleibt).
+20. **`.form-note a` (Z. 568):** `color:var(--heat-300)` → Gold-300 (automatisch).
+21. **`.verstaerkung` (Z. 337–339):** Hintergrund `--stahl-900` → **`--navy-900` Blaupausen-Plane**; darüber navy-getöntes Blueprint-Grid (`--linie-blau`) + Gold-Trenner oben. Headline `--papier`, CTA Gold. (Stärkster Markenmoment; jetzt sieht der Block aus wie ein Blaupausen-Blatt.)
+22. **`.blueprint-grid` (Z. 174–179):** `--linie` → `--linie-blau` (Grid wird navy = echte Blaupause). Gilt für Hero-Grid und Foto-Platzhalter-Grids.
+
+**`index.html`:**
+23. **Header-Marke (Z. 15–18):** `.marke marke--gross` → `.logo` (Monogramm-SVG + Wortmarke, keine Icon-Zeile). Platzhalter-Kommentar einfügen.
+24. **Inline-Pos-Nummern (Z. 90, 121, 150, 184):** `style="color:var(--heat-300)"` → falls Tokens umbenannt: `var(--gold-300)`; bei Alias-Weg unverändert (zieht automatisch). Sonst mechanisch ersetzen.
+25. **`hero__eyebrow`-Text/Trenner (Z. 38, 44):** Farbe automatisch Gold; `trenner--heiss` = jetzt Gold-Naht.
+26. **POS.02-Sektion (`verstaerkung`, ~Z. 193 ff.):** Klasse ergänzen für Navy-Plane + navy Grid + Gold-Trenner oben (s. Punkt 21).
+27. **Footer-Marke (Z. 212):** `.marke marke--klein` → `.logo` **mit** Unterstrich + Icon-Zeile (voller Lockup als Abbinder).
+
+**`funnel.html`:**
+28. **Header-Marke (Z. 24):** `.marke marke--klein` → `.logo--klein` **nur Monogramm** (30px). Platzhalter-Kommentar.
+29. **Progress-Segmente (Z. 30–34) / `js/funnel.js` (Z. 84–107):** **keine Änderung** — JS toggelt nur Klassen (`naht`, `naht--kalt`, `naht--arc`); die Farbe kommt komplett aus CSS-Tokens. Gold-Swap greift automatisch.
+30. **Confirm-Screen-Icon (`.confirm-screen__icon`) prüfen:** falls Inline-Hex/Hitze-Farbe im SVG → auf `--gold-500`/`--gold-100` umstellen (Häkchen als „fertig geschweißte/gelötete Naht"). Falls `currentColor` → Elternfarbe auf Gold setzen.
+
+**Nicht anfassen:** Error-Rot (`--error`), Fokus-Arc (`--arc`), Spacing-Skala, Typo-System, Layout-Raster, Corner-Ticks-Mechanik, Foto-Platzhalter-Struktur (nur Grid-Tönung navy), alle `--stahl-900/800/700`.
+
+### 8.5 Nicht-generisch-Check (Navy+Gold-Fallen vermieden)
+- **Kein** Navy-Vollflächen-Hero, **kein** Gold-Serifen-Monogramm-im-Kreis, **keine** Hochglanz-Verläufe → das wäre „Kanzlei/Immobilie".
+- Navy erscheint **nur** als Blaupausen-Substrat (Grid-Tönung + POS.02-Plane) und im Logo; die dominante Fläche bleibt fast-schwarzer Stahl.
+- Gold ist **knapp und semantisch** (Aktion/fertig/Naht), nie dekorative Großfläche.
+- Das Werkstattzeichnungs-Vokabular (Corner-Ticks, Maßlinien, Positionsnummern, Mono-Annotationen, Produkt-Strichzeichnungen) trägt weiter — und passt zu Navy **besser** als vorher, weil eine Blaupause per Definition blau ist.
