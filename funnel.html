@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewerbung — DK Mont Metallbau, Wiesbaden</title>
+<meta name="description" content="Metallbauer / Schlosser (m/w/d) in Wiesbaden gesucht. 2 Minuten, kein Lebenslauf, kein Anschreiben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="funnel-live" class="visually-hidden" aria-live="polite" role="status"></div>
+
+<div class="funnel-app">
+
+  <header class="funnel-header">
+    <button type="button" id="funnel-back" class="funnel-header__back" hidden>
+      <span class="funnel-header__back-tick" aria-hidden="true"></span>
+      ZURÜCK
+    </button>
+    <a href="index.html" class="marke marke--klein" aria-label="DK Mont Startseite">DK<span class="marke__naht" aria-hidden="true"></span>MONT</a>
+    <span class="funnel-header__spacer" aria-hidden="true"></span>
+  </header>
+
+  <div class="funnel-progress" id="funnel-progress" hidden>
+    <div class="funnel-progress__nahts">
+      <span class="naht--kalt" data-seg="0"></span>
+      <span class="naht--kalt" data-seg="1"></span>
+      <span class="naht--kalt" data-seg="2"></span>
+      <span class="naht--kalt" data-seg="3"></span>
+      <span class="naht--kalt" data-seg="4"></span>
+    </div>
+    <p class="mono-label funnel-progress__label" id="funnel-progress-label"></p>
+  </div>
+
+  <main class="funnel-main">
+
+    <!-- ============ Screen 1 — Einstieg ============ -->
+    <section class="screen" data-screen="start">
+      <h1 class="h1 screen__headline" data-headline>Metallbauer / Schlosser (m/w/d) in Wiesbaden gesucht.</h1>
+      <p class="body-small screen__sub">Kleiner Betrieb, der Chef steht selbst mit an der Maschine. 2 Minuten, kein Lebenslauf, kein Anschreiben — nur ein paar ehrliche Fragen.</p>
+
+      <div class="value-hook">
+        <p>Wir sagen dir gleich am Anfang, was du verdienst: <strong>[GEHALTSSPANNE — MIT HARUN KLÄREN, z. B. „X–Y € brutto/Monat, je nach Erfahrung"]</strong>. Bevor du auch nur deinen Namen tippst.</p>
+        <p>Und ganz ehrlich: Das ist keine Massen-Kampagne — Harun sucht gerade wirklich nur ein, zwei Leute.</p>
+      </div>
+
+      <h2 class="h3" style="margin-bottom:var(--s4)">Wo stehst du gerade?</h2>
+      <div class="kacheln" role="group" aria-label="Wo stehst du gerade?">
+        <button type="button" class="kachel" data-segment="aktiv" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">A</span>
+          <span class="kachel__body">
+            <span class="kachel__title">Ich suche aktiv was Neues.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="kachel" data-segment="passiv" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">B</span>
+          <span class="kachel__body">
+            <span class="kachel__title">Bin zufrieden, aber offen — wenn's passt.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <p class="mono-micro funnel-footnote">DK MONT · METALLBAU &amp; MONTAGE · WIESBADEN</p>
+    </section>
+
+    <!-- ============ Screen 2 — Frage 1: Erfahrung ============ -->
+    <section class="screen" data-screen="erfahrung" hidden>
+      <h1 class="h1 screen__headline" data-headline>Wie lange machst du das schon — Metallbau, Schlosserei, Montage?</h1>
+      <p class="body-small screen__sub" id="erfahrung-sub-aktiv" hidden>Sei ehrlich, kein Test. Wir wollen nur wissen, ob's grad passt.</p>
+      <p class="body-small screen__sub" id="erfahrung-sub-passiv" hidden>Ganz ehrlich gefragt — die Erfahrung entscheidet bei uns am meisten.</p>
+
+      <div class="kacheln" role="group" aria-label="Erfahrung">
+        <button type="button" class="kachel" data-erfahrung="unter1" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">01</span>
+          <span class="kachel__body">
+            <span class="kachel__title">Unter 1 Jahr</span>
+            <span class="kachel__desc">noch am Anfang.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="kachel" data-erfahrung="1-3" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">02</span>
+          <span class="kachel__body">
+            <span class="kachel__title">1–3 Jahre</span>
+            <span class="kachel__desc">kann die Basics sicher.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="kachel" data-erfahrung="3-5" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">03</span>
+          <span class="kachel__body">
+            <span class="kachel__title">3–5 Jahre</span>
+            <span class="kachel__desc">arbeite selbstständig.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="kachel" data-erfahrung="5+" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">04</span>
+          <span class="kachel__body">
+            <span class="kachel__title">5+ Jahre</span>
+            <span class="kachel__desc">hab's im Griff.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ Zwischen-Screen — Unter 1 Jahr ============ -->
+    <section class="screen" data-screen="unter1jahr" hidden>
+      <h1 class="h1 screen__headline" data-headline>Danke für die Ehrlichkeit.</h1>
+      <div class="interstitial">
+        <p>Sagen wir's, wie's ist: Harun sucht gerade jemanden, der von Tag eins mitlaufen kann — er hat aktuell nicht die Kapazität, jemanden von Grund auf anzulernen. Heißt nicht automatisch Nein. Wenn du in einer verwandten Ecke schon was drauf hast, kann's trotzdem passen.</p>
+        <div class="interstitial-actions">
+          <button type="button" id="unter1-weiter" class="btn btn--primary">Trotzdem weiter — ich zeig, was ich kann</button>
+          <button type="button" id="unter1-ausstieg" class="btn btn--ghost">Passt gerade nicht — trotzdem danke</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Sanfter Ausstieg ============ -->
+    <section class="screen" data-screen="exit" hidden>
+      <div class="confirm-screen">
+        <h1 class="h1 screen__headline" data-headline>Kein Ding.</h1>
+        <p class="body-small confirm-screen__sub">Wenn du in ein, zwei Jahren mehr Praxis hast, meld dich gern wieder. — Harun / DK Mont</p>
+        <a href="index.html" class="btn btn--primary">Zur Website von DK Mont</a>
+      </div>
+    </section>
+
+    <!-- ============ Screen 3 — Frage 2: Wichtig (Mehrfachauswahl) ============ -->
+    <section class="screen" data-screen="wichtig" hidden>
+      <h1 class="h1 screen__headline" data-headline>Was muss ein Arbeitgeber für dich draufhaben?</h1>
+      <p class="body-small screen__sub">Mehrfach möglich. Kein richtig oder falsch — Harun will nur wissen, worauf's dir ankommt.</p>
+
+      <span class="mono-label multi-counter" id="wichtig-counter" hidden></span>
+
+      <fieldset style="border:none; padding:0; margin:0 0 var(--s5)">
+        <legend class="visually-hidden">Was muss ein Arbeitgeber für dich draufhaben? Mehrfachauswahl</legend>
+        <div class="kacheln">
+          <button type="button" class="kachel kachel--multi" data-wichtig="fair-bezahlt" aria-checked="false">
+            <span class="kachel__kuerzel" aria-hidden="true">01</span>
+            <span class="kachel__body">
+              <span class="kachel__title">Ich will fair bezahlt werden</span>
+              <span class="kachel__desc">leistungsgerecht und pünktlich.</span>
+            </span>
+            <span class="kachel__tick" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="kachel kachel--multi" data-wichtig="eigenverantwortlich" aria-checked="false">
+            <span class="kachel__kuerzel" aria-hidden="true">02</span>
+            <span class="kachel__body">
+              <span class="kachel__title">Ich arbeite gern eigenverantwortlich</span>
+              <span class="kachel__desc">ohne dass mir einer über die Schulter schaut.</span>
+            </span>
+            <span class="kachel__tick" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="kachel kachel--multi" data-wichtig="kleines-team" aria-checked="false">
+            <span class="kachel__kuerzel" aria-hidden="true">03</span>
+            <span class="kachel__body">
+              <span class="kachel__title">Ich will ins kleine Team</span>
+              <span class="kachel__desc">kein Rädchen im Konzern.</span>
+            </span>
+            <span class="kachel__tick" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="kachel kachel--multi" data-wichtig="geregelte-zeiten" aria-checked="false">
+            <span class="kachel__kuerzel" aria-hidden="true">04</span>
+            <span class="kachel__body">
+              <span class="kachel__title">Mir sind geregelte Arbeitszeiten wichtig</span>
+              <span class="kachel__desc">Feierabend ist Feierabend.</span>
+            </span>
+            <span class="kachel__tick" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="kachel kachel--multi" data-wichtig="weiterentwicklung" aria-checked="false">
+            <span class="kachel__kuerzel" aria-hidden="true">05</span>
+            <span class="kachel__body">
+              <span class="kachel__title">Ich will mich weiterentwickeln</span>
+              <span class="kachel__desc">neue Techniken, mehr Verantwortung.</span>
+            </span>
+            <span class="kachel__tick" aria-hidden="true"></span>
+          </button>
+        </div>
+      </fieldset>
+
+      <p class="body-small" id="wichtig-hint" style="color:var(--error); font-family:var(--font-mono); font-size:.8125rem;" hidden>▲ Wähl mindestens eins aus — dann geht's weiter.</p>
+    </section>
+
+    <!-- ============ Screen 4 — Frage 3: Verfügbarkeit ============ -->
+    <section class="screen" data-screen="verfuegbarkeit" hidden>
+      <h1 class="h1 screen__headline" data-headline>Wann könntest du bei uns anfangen?</h1>
+      <p class="body-small screen__sub">Wegen Kündigungsfrist — kein Problem, wir planen danach.</p>
+
+      <div class="kacheln" role="group" aria-label="Verfügbarkeit">
+        <button type="button" class="kachel" data-verfuegbarkeit="sofort" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">01</span>
+          <span class="kachel__body">
+            <span class="kachel__title">Sofort</span>
+            <span class="kachel__desc">bin verfügbar.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="kachel" data-verfuegbarkeit="4-wochen" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">02</span>
+          <span class="kachel__body">
+            <span class="kachel__title">In 4 Wochen</span>
+            <span class="kachel__desc">hab eine Kündigungsfrist.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="kachel" data-verfuegbarkeit="3-monate" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">03</span>
+          <span class="kachel__body">
+            <span class="kachel__title">In 3 Monaten</span>
+            <span class="kachel__desc">längere Frist.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="kachel" data-verfuegbarkeit="spaeter" aria-pressed="false">
+          <span class="kachel__kuerzel" aria-hidden="true">04</span>
+          <span class="kachel__body">
+            <span class="kachel__title">Später / erst mal schauen</span>
+            <span class="kachel__desc">noch nichts entschieden.</span>
+          </span>
+          <span class="kachel__tick" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ Screen 5 — Kontaktdaten ============ -->
+    <section class="screen" data-screen="kontakt" hidden>
+      <h1 class="h1 screen__headline" data-headline>Geschafft. Wohin darf Harun sich melden?</h1>
+
+      <div class="value-hook">
+        <p>Damit du weißt, worauf du dich einlässt: <strong>[GEHALTSSPANNE — MIT HARUN KLÄREN]</strong>, kleiner Betrieb in Wiesbaden, der Chef arbeitet selbst mit. Das ist der Rahmen — den Rest klärt ihr am Telefon.</p>
+      </div>
+
+      <div class="trust-block">
+        <p id="trust-aktiv" hidden>Kein Callcenter, keine Warteschleife: Harun ruft dich <strong>persönlich</strong> an, in der Regel <strong>innerhalb von [RÜCKMELDEZEIT — MIT HARUN KLÄREN, z. B. „24–48 Stunden"]</strong>.</p>
+        <p id="trust-passiv" hidden>Ganz unverbindlich: Harun meldet sich <strong>persönlich</strong> — in der Regel innerhalb von <strong>[RÜCKMELDEZEIT — MIT HARUN KLÄREN, z. B. „24–48 Stunden"]</strong>. Ein kurzes Gespräch, mehr erst mal nicht.</p>
+      </div>
+
+      <form id="kontakt-form" novalidate>
+        <div class="field" id="field-name">
+          <label class="mono-label field__label" for="kontakt-name">NAME</label>
+          <input class="field__input" type="text" id="kontakt-name" name="name" placeholder="Vor- und Nachname" autocomplete="name">
+          <p class="field__error" id="error-name"></p>
+        </div>
+        <div class="field field--tel" id="field-telefon">
+          <label class="mono-label field__label" for="kontakt-telefon">TELEFON</label>
+          <input class="field__input" type="tel" id="kontakt-telefon" name="telefon" placeholder="z. B. 0170 1234567" inputmode="tel" autocomplete="tel">
+          <p class="field__error" id="error-telefon"></p>
+        </div>
+
+        <div class="funnel-footer funnel-footer--inline" style="position:static; padding:0; background:none; margin-top:var(--s6)">
+          <button type="submit" class="btn btn--primary" id="kontakt-submit">Absenden — Harun meldet sich</button>
+          <p class="submit-error" id="kontakt-submit-error"></p>
+          <p class="form-note">Deine Nummer geht direkt an Harun, an sonst niemanden. Nur für die Bewerbung. <a href="#">[LINK: Datenschutz]</a></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ Screen 6 — Bestätigung ============ -->
+    <section class="screen" data-screen="confirm" hidden>
+      <div class="confirm-screen">
+        <h1 class="h1 screen__headline" id="confirm-headline" data-headline>Danke — deine Bewerbung ist bei Harun.</h1>
+
+        <p class="body-small confirm-screen__sub" id="expect-aktiv" hidden>Er ruft dich persönlich an, in der Regel innerhalb von <strong>[RÜCKMELDEZEIT]</strong>. Beim ersten Gespräch geht's nur ums Kennenlernen — was du kannst, was du suchst. Kein Assessment-Center.</p>
+        <p class="body-small confirm-screen__sub" id="expect-passiv" hidden>Er meldet sich persönlich, in der Regel innerhalb von <strong>[RÜCKMELDEZEIT]</strong>. Ganz locker — ein kurzes Gespräch, ob's für beide passt. Du entscheidest danach in Ruhe.</p>
+
+        <p class="body-small">Falls du zwischendurch Fragen hast: <strong>[TELEFONNUMMER HARUN — MIT HARUN KLÄREN]</strong>.</p>
+
+        <a href="index.html" class="btn btn--primary" style="margin-top:var(--s6)">Schau dir an, was wir bauen →</a>
+
+        <p class="mono-micro confirm-screen__foot">DK MONT · GELÄNDER, ZÄUNE, ÜBERDACHUNGEN, WINTERGÄRTEN · WIESBADEN</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Footer-CTA nur bei Frage 2 (Mehrfachauswahl) -->
+  <div class="funnel-footer" id="footer-wichtig" hidden>
+    <button type="button" id="wichtig-weiter" class="btn btn--primary">Weiter</button>
+  </div>
+
+</div>
+
+<script src="js/funnel.js"></script>
+<script>
+  // Fixed Footer-CTA nur auf dem Frage-2-Screen sichtbar (Lead-Entscheidung Navigation).
+  // Kontakt-Screen hat seinen eigenen Absenden-Button im Formularfluss.
+  (function () {
+    var footerWichtig = document.getElementById("footer-wichtig");
+    var observer = new MutationObserver(function () {
+      var wichtigScreen = document.querySelector('[data-screen="wichtig"]');
+      footerWichtig.hidden = wichtigScreen.hidden;
+    });
+    var wichtigScreen = document.querySelector('[data-screen="wichtig"]');
+    observer.observe(wichtigScreen, { attributes: true, attributeFilter: ["hidden"] });
+    footerWichtig.hidden = wichtigScreen.hidden;
+  })();
+</script>
+</body>
+</html>
