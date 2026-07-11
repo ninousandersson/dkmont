@@ -47,7 +47,7 @@ body{
   font-family:var(--font-display); font-weight:800; text-transform:uppercase;
   /* Fluid statt hartem Breakpoint-Sprung: verhindert, dass lange Wörter wie
      "MASSGESCHNEIDERT" bei bestimmten Viewport-Breiten mitten im Wort umbrechen. */
-  font-size:clamp(1.375rem, 6.8vw, 4.5rem);
+  font-size:clamp(1.375rem, 6.2vw, 4.5rem);
   line-height:.95; letter-spacing:-.01em;
   overflow-wrap:break-word;
 }
